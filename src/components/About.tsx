@@ -43,7 +43,7 @@ export function About() {
         </div>
         <div className="about-copy">
           <p>
-            Reading about attention left me with questions. Writing it in PyTorch, one matrix at a time, answered them. I have since done the same
+            Reading about attention left me with questions. Writing it in PyTorch, one matrix at a time, answered them. I have done the same
             with the paper behind retrieval-augmented generation, and with a board game written in Verilog for an FPGA.
           </p>
           <p>
@@ -65,13 +65,15 @@ export function About() {
           <span className="eq-frac">
             <span>
               {token('q', 'Q')}
-              {token('k', <>K<sup aria-hidden="true">T</sup></>)}
+              {token('k', <>K<sup className="eq-t" /></>)}
             </span>
             <i aria-hidden="true" />
             <span>
               {token('d', (
                 <>
-                  <svg viewBox="0 0 60 80" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="5" d="M2 48l10-6 15 33L46 4h16" /></svg>
+                  <svg viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" d="M3 60l13-7 16 43L55 0h6" />
+                  </svg>
                   <span className="eq-root">d<sub>k</sub></span>
                 </>
               ))}

@@ -183,7 +183,7 @@ export class Sea implements StageScene {
     this.layers.mountains.material.uniforms.uHaze.value = 0.9
     this.layers.mountains.material.uniforms.cHaze.value = c.low
 
-    this.koi = new Koi({ size: 0.8, seed: 4.2, outline: 0.0042, detail: 1 })
+    this.koi = new Koi({ size: 0.8, seed: 4.2, outline: 0.0042, detail: 1, tail: -0.6 })
     this.koi.order = 10
     this.scene.add(this.koi.group)
     this.petals = new Petals(dusk ? 30 : 54, { light: inkOf('#F3E4D2'), dark: ink.coral, line: ink.brick }, 0.052)
@@ -241,7 +241,7 @@ export class Sea implements StageScene {
       strip('near', -0.62, 1.8, 0.62, 0.5)
       this.koi.size = 0.62
     } else {
-      const w = Math.min(a * 1.1, 2.3)
+      const w = Math.min(a * 1.06, 2.24)
       const h = w / rayan.ratio
       const left = -a * 0.94
       this.put('rayan', left + w / 2, 0.8 - h / 2, w, h, -0.5)
@@ -249,7 +249,7 @@ export class Sea implements StageScene {
       this.put('ahsan', left + w2 / 2, 0.8 - h * 1.47, w2, h, -0.25)
       const gw = Math.min(2.5, a * 1.41)
       const gh = gw * (GREAT_WAVE.h / GREAT_WAVE.w)
-      this.put('wave', a - gw * 0.415, -0.1, gw, gh, -0.1)
+      this.put('wave', a - gw * 0.36, -0.1, gw, gh, -0.1)
       u.uSun.value.set(a - 1.62, 0.02)
       u.uSunR.value = 0.6
       u.uHorizon.value = -0.34
@@ -269,7 +269,8 @@ export class Sea implements StageScene {
     u.uSun.value.set(sunX, v.tall ? -0.36 : -0.3)
     u.uSunR.value = v.tall ? 0.3 : 0.42
     u.uHorizon.value = -0.5
-    this.put('mountains', v.tall ? 0.2 : -a * 0.35, -0.3, v.tall ? 2.2 : 3.1, v.tall ? 0.7 : 0.98, -3)
+    const range = v.tall ? 2.2 : Math.max(3.1, a * 2 + 0.3)
+    this.put('mountains', v.tall ? 0.2 : 0, v.tall ? -0.3 : -0.27, range, range * 0.317, -3)
     this.put('village', -a + (v.tall ? 0.28 : 0.6), v.tall ? -0.47 : -0.45, v.tall ? 0.85 : 1.25, v.tall ? 0.295 : 0.433, -2)
     strip('far', v.tall ? -0.5 : -0.46, v.tall ? 1.5 : 2.2, v.tall ? 0.27 : 0.36, -1)
     strip('mid', v.tall ? -0.64 : -0.62, v.tall ? 1.7 : 2.6, v.tall ? 0.4 : 0.56, 0.15)

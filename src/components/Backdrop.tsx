@@ -4,11 +4,27 @@ import { calm, gsap, ScrollTrigger } from '@/lib/motion'
 
 const later = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
+/** The full opening plays once a visit. Storage can be refused, in which case it simply plays again. */
+const seen = () => {
+  try {
+    return sessionStorage.getItem('printed') !== null
+  } catch {
+    return false
+  }
+}
+const remember = () => {
+  try {
+    sessionStorage.setItem('printed', '1')
+  } catch {
+    // Nothing to do: the opening is only a nicety.
+  }
+}
+
 /** Uncover the interface around the picture. */
 const reveal = () => {
   const root = document.documentElement
   root.classList.add('is-open')
-  sessionStorage.setItem('printed', '1')
+  remember()
 }
 
 /** The live canvas behind the page, and the opening in which the first picture is printed. */
@@ -86,7 +102,7 @@ export function Backdrop() {
         return
       }
       sea.printing = 0
-      const quick = sessionStorage.getItem('printed')
+      const quick = seen()
       const press = gsap.to(sea, { printing: 1, duration: quick ? 1.3 : 3.7, ease: 'none', onComplete: reveal })
       const names = gsap.delayedCall(quick ? 0.5 : 2.3, reveal)
       undo.push(() => (press.kill(), names.kill()))

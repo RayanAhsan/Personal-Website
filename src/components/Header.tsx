@@ -13,7 +13,11 @@ export function visit(id: string) {
   if (!el) return
   const heading = el.querySelector<HTMLElement>('h2, h1') ?? el
   heading.tabIndex = -1
-  history.replaceState(null, '', id === 'top' ? location.pathname + location.search : `#${id}`)
+  try {
+    history.replaceState(null, '', id === 'top' ? location.pathname + location.search : `#${id}`)
+  } catch {
+    // Some embedded views do not allow the address to change.
+  }
   jumping = true
   goTo(id === 'top' ? 0 : el, heading, () => (jumping = false))
 }

@@ -105,7 +105,8 @@ export function bodyGeometry(around = 40, along = 84) {
   return b.build()
 }
 
-export function finGeometry() {
+/** `turn` is how far the tail opens away from upright, in radians. Its sign picks the side it shows. */
+export function finGeometry(turn = 0.86) {
   const b = new Builder()
   const lerp = (a: number, c: number, t: number) => a + (c - a) * t
 
@@ -119,8 +120,8 @@ export function finGeometry() {
     }
   })
 
-  // Tail: two long lobes, turned so that both read from above as well as from the side.
-  const twist = 0.86
+  // Tail: two long lobes. It leaves the body upright, like the wrist it grows from, then turns
+  // so that both lobes read from above as well as from the side.
   b.grid(44, 14, PART.fin, (u, v) => {
     const k = u * 2 - 1
     const spread = k * 0.92
@@ -129,6 +130,7 @@ export function finGeometry() {
     const y = y0 + Math.sin(spread) * len * v
     const x = 0.05 * Math.sin(v * 2.6 + k * 2.2) * v
     const z = 0.935 + Math.cos(spread * (1 - 0.35 * v)) * len * v
+    const twist = turn * Math.min(1, v * 2.2)
     return {
       p: [x * Math.cos(twist) - y * Math.sin(twist), x * Math.sin(twist) + y * Math.cos(twist), z],
       uv: [u, v], flex: v * 1.5,

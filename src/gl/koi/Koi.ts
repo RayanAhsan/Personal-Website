@@ -154,6 +154,8 @@ export interface KoiOptions {
   outline?: number
   shadow?: { opacity: number; shift: [number, number, number] }
   detail?: number
+  /** Which way, and how far, the tail opens. */
+  tail?: number
 }
 
 /** A koi whose body follows whatever spine it is given. */
@@ -168,7 +170,7 @@ export class Koi {
   private readonly geometries
   size: number
 
-  constructor({ size, seed = 4.2, outline = 0.0038, shadow, detail = 1 }: KoiOptions) {
+  constructor({ size, seed = 4.2, outline = 0.0038, shadow, detail = 1, tail }: KoiOptions) {
     this.size = size
     this.own = {
       uP: { value: this.points }, uS: { value: this.sides }, uU: { value: this.ups },
@@ -181,7 +183,7 @@ export class Koi {
       uLight: { value: new Vector3(-0.35, 0.8, 0.6) }, uSeed: { value: seed }, uOpacity: { value: 1 },
     }
     const body = bodyGeometry(Math.round(40 * detail), Math.round(84 * detail))
-    const fins = finGeometry()
+    const fins = finGeometry(tail)
     const barbels = barbelGeometry()
     this.geometries = [body, fins, barbels]
 

@@ -120,7 +120,7 @@ export function Contact() {
 
       <footer className="colophon">
         <p>
-          <span lang="ja">奥付</span> Designed and built by Rayan Ahsan, 2026. Every picture on this page is drawn by code, in WebGL and canvas. Set in
+          <span lang="ja">奥付</span> © 2026 Rayan Ahsan. Every picture on this page is drawn by code, in WebGL and canvas. Set in
           Gloock, Zen Kaku Gothic New and Shippori Mincho.
         </p>
         <button type="button" className="link" onClick={() => visit('top')}>

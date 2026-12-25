@@ -37,7 +37,10 @@ export function Cursor() {
       const print = at.closest<HTMLElement>('[data-hint]')
       const press = at.closest('a, button')
       el.dataset.over = print ? 'print' : press ? 'press' : at.closest('input, textarea, label') ? 'write' : ''
-      if (print) slip.textContent = print.dataset.hint!
+      if (print) {
+        slip.textContent = print.dataset.hint!
+        el.classList.toggle('is-left', e.clientX + slip.offsetWidth + 40 > window.innerWidth)
+      }
 
       const magnet = at.closest<HTMLElement>('[data-magnet]')
       if (magnet !== held) {

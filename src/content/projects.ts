@@ -102,7 +102,7 @@ export const projects: Project[] = [
     date: 'January to April 2025',
     figures: [
       { value: '0.64 s', label: 'average route on large city maps' },
-      { value: '< 5 s', label: 'to preload every courier stop' },
+      { value: 'Under 5 s', label: 'to preload every courier stop' },
     ],
     problem: 'Load a real city, draw it, and find a good route while someone waits for it.',
     build: 'In a team of three, I worked on a navigator over OpenStreetMap data: A*, Dijkstra and breadth-first search on min-heap priority queues, with an EZGL and GTK interface that filters points of interest and subway lines.',
@@ -162,5 +162,5 @@ export const alsoBuilt = [
   { title: 'Volatility Forecasting', what: 'A GARCH baseline and an LSTM compared on the same series, with a retraining script and tests.', tools: 'Python, Docker', year: '2025', href: gh('volatility-forecasting-ml') },
   { title: 'Movie Recommender', what: 'Collaborative filtering with SVD, data versioned in DVC, runs tracked in MLflow, served by FastAPI.', tools: 'Python, FastAPI, React', year: '2025', href: gh('movie-recommendation-system') },
   { title: 'Racing Game', what: 'A two-player racer in C drawn straight to VGA. I wrote the drawing routines, game state and PS/2 keyboard handling.', tools: 'C', year: '2025', href: gh('C-Racing-Game') },
-  { title: 'SOS on an FPGA', what: 'A two-player board game built from state machines and shift registers, with keyboard input and VGA output.', tools: 'Verilog', year: '2024', href: gh('SOS') },
+  { title: 'SOS on an FPGA', what: 'A two-player board game built from state machines and shift registers, with keyboard input and VGA output.', tools: 'Verilog', year: '2025', href: gh('SOS') },
 ]

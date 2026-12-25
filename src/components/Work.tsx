@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { projects, type Project } from '@/content/projects'
 import { clamp, lerp, smooth } from '@/lib/random'
-import { calm, finePointer, goTo, gsap, ScrollTrigger } from '@/lib/motion'
+import { calm, finePointer, goTo, gsap, jumpTo, ScrollTrigger } from '@/lib/motion'
 import { Arrow } from './marks'
 import { Picture, type PictureHandle } from './Picture'
 import './work.css'
@@ -225,7 +225,11 @@ export function Work() {
     // Tabbing into a folded leaf opens it.
     const focus = (e: FocusEvent) => {
       const i = leaves.indexOf((e.target as HTMLElement).closest<HTMLElement>('.leaf')!)
-      if (i >= 0 && Math.floor(i / 2) !== active) goTo(top + spreadAt(Math.floor(i / 2)) * vh)
+      const spread = Math.floor(i / 2)
+      if (i < 0 || spread === active || !(e.target as HTMLElement).matches('a')) return
+      jumpTo(top + spreadAt(spread) * vh)
+      p = spreadAt(spread)
+      draw()
     }
 
     place()
@@ -277,7 +281,7 @@ export function Work() {
           </div>
           <div className="byobu-stage">
             <ol className="byobu">
-              {folded && <li className="byobu-floor" aria-hidden="true" role="presentation" />}
+              {folded && <li className="byobu-floor" aria-hidden="true" />}
               {projects.map((p, i) => (
                 <li key={p.id} data-tone-of={p.tone}>
                   <Leaves p={p} auto={!folded} picture={(h) => (pictures.current[i] = h)} />

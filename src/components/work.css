@@ -60,7 +60,7 @@
 .is-folded .leaf {
   position: absolute; left: 0; top: calc(var(--lh) / -2); width: var(--lw); height: var(--lh);
   transform-origin: 100% 50%; padding: 22px 18px; background: var(--cloth) var(--seigaiha);
-  box-shadow: inset 0 0 0 6px #211814, inset 0 0 0 7.5px #b8924a; backface-visibility: hidden;
+  box-shadow: inset 0 0 0 6px #211814, inset 0 0 0 7.5px #b8924a; -webkit-backface-visibility: hidden; backface-visibility: hidden;
   /* Also keeps the browser from skipping parts of a leaf it wrongly thinks are out of view. */
   will-change: transform;
 }

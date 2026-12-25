@@ -53,4 +53,10 @@ export function goTo(target: HTMLElement | number, focus?: HTMLElement, after?: 
   }
 }
 
+/** Move there at once. Used when the keyboard is in charge and focus must never land off screen. */
+export function jumpTo(y: number) {
+  if (lenis) lenis.scrollTo(y, { immediate: true, force: true })
+  else window.scrollTo(0, y)
+}
+
 export { gsap, ScrollTrigger }

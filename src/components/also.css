@@ -15,7 +15,7 @@
 .also-tools span { font-family: var(--display); font-size: 19px; line-height: 1; }
 @media (hover: hover) {
   .also a:hover { color: var(--cream); padding-left: 14px; }
-  .also a:hover::before { clip-path: polygon(0 0, 99% 0, 98.4% 14%, 99.6% 30%, 98.1% 52%, 99.3% 74%, 98.6% 100%, 0 100%); }
+  .also a:hover::before { clip-path: polygon(0 0, 101% 0, 100% 14%, 103% 30%, 100% 52%, 102% 74%, 100% 100%, 0 100%); }
   .also a:hover h3 svg { opacity: 1; transform: none; }
 }
 .also a:focus-visible { outline-offset: 0; }
