@@ -31,10 +31,8 @@ const Leaves = ({ p, picture, auto }: { p: Project; picture: (h: PictureHandle |
   <>
     <figure className="leaf leaf-art">
       <div className="leaf-in">
-        <Picture ref={picture} name={p.print} label={p.caption} auto={auto} />
-        <figcaption>
-          {p.caption} {p.hint && <em className="hint">{p.hint}.</em>}
-        </figcaption>
+        <Picture ref={picture} name={p.print} label={p.caption} auto={auto} hint={p.hint} />
+        <figcaption>{p.caption}</figcaption>
       </div>
     </figure>
     <article className="leaf leaf-text" aria-labelledby={`${p.id}-title`}>
@@ -99,12 +97,13 @@ const Leaves = ({ p, picture, auto }: { p: Project; picture: (h: PictureHandle |
 export function Work() {
   const root = useRef<HTMLElement>(null)
   const pictures = useRef<(PictureHandle | null)[]>([])
-  const [folded, setFolded] = useState(() => !calm && matchMedia(FOLD).matches)
+  const [folded, setFolded] = useState(false)
   const [now, setNow] = useState(-1)
 
   useEffect(() => {
     const m = matchMedia(FOLD)
     const change = () => setFolded(!calm && m.matches)
+    change()
     m.addEventListener('change', change)
     return () => m.removeEventListener('change', change)
   }, [])

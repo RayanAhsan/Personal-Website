@@ -11,12 +11,14 @@ interface Props {
   label: string
   /** Run whenever the picture is on screen. Otherwise the parent decides with `play`. */
   auto?: boolean
+  /** What the cursor says over the picture. */
+  hint?: string
 }
 
 const type = () => Promise.all([document.fonts.load('400 20px Gloock'), document.fonts.load('700 20px "Shippori Mincho B1"', '夜'), document.fonts.load('700 20px "Zen Kaku Gothic New"')])
 
 /** A live print. It is composed once as soon as it is near the screen, then animated only while in view. */
-export const Picture = forwardRef<PictureHandle, Props>(function Picture({ name, label, auto = false }, handle) {
+export const Picture = forwardRef<PictureHandle, Props>(function Picture({ name, label, auto = false, hint }, handle) {
   const ref = useRef<HTMLCanvasElement>(null)
   const control = useRef<PictureHandle>({ play: () => undefined })
   useImperativeHandle(handle, () => ({ play: (on) => control.current.play(on) }), [])
@@ -111,5 +113,5 @@ export const Picture = forwardRef<PictureHandle, Props>(function Picture({ name,
     }
   }, [name, auto])
 
-  return <canvas ref={ref} role="img" aria-label={label} />
+  return <canvas ref={ref} role="img" aria-label={label} data-hint={hint} />
 })

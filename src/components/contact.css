@@ -1,10 +1,12 @@
-.contact { position: relative; color: var(--cream); padding: 128px var(--edge) 0; }
+.contact { position: relative; color: var(--cream); padding: 128px var(--edge) 0; overflow-x: clip; }
 .contact-top { min-height: calc(100vh - 128px); }
 .contact h2 { margin-top: 30px; font-size: clamp(50px, 9.4vw, 168px); line-height: 0.98; max-width: 9em; }
 .card { position: relative; display: inline-block; max-width: 100%; margin-top: clamp(30px, 6vh, 64px); padding: 24px 32px 18px; background: #efe5cc; color: var(--sumi); box-shadow: 0 16px 34px -18px rgb(12 28 33 / 0.7); transform-origin: 0 100%; }
 .card::after { content: ''; position: absolute; inset: 5px; border: 1.5px solid; outline: 0.75px solid; outline-offset: -4.5px; pointer-events: none; }
 .card-mail { font-family: var(--display); font-size: clamp(21px, 2.7vw, 42px); line-height: 1.25; text-decoration: none; }
 .card-mail:hover { color: #a23a24; }
+.card li { display: flex; align-items: center; }
+.card-label { margin-right: 10px; }
 .card ul { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 6px; }
 
 .contact-desk { display: flex; align-items: flex-end; justify-content: space-between; gap: 50px; flex-wrap: wrap; }

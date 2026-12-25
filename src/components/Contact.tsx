@@ -52,7 +52,7 @@ export function Contact() {
         </p>
         <Lines as="h2" id="contact-title" text="Have something worth building?" />
         <div className="card">
-          <a className="card-mail" href={`mailto:${profile.email}`}>
+          <a className="card-mail" data-magnet href={`mailto:${profile.email}`}>
             {profile.email}
           </a>
           <ul>
@@ -68,8 +68,9 @@ export function Contact() {
                 <Arrow />
               </a>
             </li>
-            {profile.resumes.map((r) => (
+            {profile.resumes.map((r, i) => (
               <li key={r.file}>
+                {i === 0 && <span className="card-label">Résumé:</span>}
                 <a className="link" href={base + r.file} target="_blank" rel="noreferrer">
                   {r.label}
                   <span className="sr-only"> (PDF, opens in a new tab)</span>
@@ -109,7 +110,7 @@ export function Contact() {
                 </>
               )}
             </p>
-            <button type="submit" className="stamp" disabled={state === 'sending' || state === 'sent'}>
+            <button type="submit" className="stamp" data-magnet disabled={state === 'sending' || state === 'sent'}>
               <Seal />
               <span>{state === 'sent' ? 'Sent' : 'Send letter'}</span>
             </button>

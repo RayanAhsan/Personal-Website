@@ -1,4 +1,4 @@
-.tools { background: var(--ivory); color: var(--sumi); padding: 130px var(--edge) 150px; }
+.tools { background: var(--ivory); color: var(--sumi); padding: 130px var(--edge) 150px; overflow-x: clip; }
 .tools header { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; }
 .tools-hint { font-weight: 500; }
 @media (hover: none) { .tools-hint { display: none; } }

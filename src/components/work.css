@@ -12,8 +12,6 @@
 .leaf-art .leaf-in { display: flex; flex-direction: column; background: var(--sumi); }
 .leaf-art canvas { flex: 1; min-height: 0; width: 100%; touch-action: pan-y; }
 .leaf-art figcaption { flex: none; padding: 11px 16px 12px; background: #ece1c7; color: #35322a; font-size: 14.5px; line-height: 1.45; border-top: 1.5px solid var(--sumi); }
-.hint { font-style: normal; font-weight: 700; white-space: nowrap; }
-@media (hover: none) { .hint { display: none; } }
 
 [data-tone-of='washi'] { --cloth: #2f6b70; }
 [data-tone-of='sand'] { --cloth: #a65f52; }
@@ -104,3 +102,6 @@
 @media (max-width: 420px) {
   .is-hung .figures { flex-direction: column; gap: 14px; }
 }
+/* Without scripts there are no live prints, so the text takes the whole scroll. */
+html:not(.js) .leaf-art { display: none; }
+html:not(.js) .byobu > li { grid-template-columns: 1fr !important; }

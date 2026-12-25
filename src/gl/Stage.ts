@@ -166,7 +166,7 @@ export class Stage {
     s.resize(view)
     const zero = new Vector2()
     // Let the fish settle into a natural curve before taking the picture.
-    const from = name === 'dusk' ? 3.1 : 0
+    const from = name === 'dusk' ? -0.8 : 0
     for (let i = 0; i < 240; i++) s.update({ time: from + (name === 'pond' ? i / 20 : 4), dt: 1 / 20, progress: name === 'sea' ? 0 : 0.45, travel, pointer: zero, stir: 0 })
     this.renderer.render(s.scene, s.camera)
     const out = document.createElement('canvas')

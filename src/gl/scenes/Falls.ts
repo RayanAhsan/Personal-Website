@@ -9,7 +9,7 @@ const D = 4
 
 const FALL = /* glsl */ `
 precision highp float;
-uniform sampler2D uPaper; uniform vec2 uRes, uFish; uniform float uTime, uAspect, uTravel, uLeft, uRight, uRock;
+uniform sampler2D uPaper; uniform vec2 uRes, uFish; uniform float uTime, uAspect, uTravel, uLeft, uRight, uRock, uWander;
 uniform vec3 cPaper, cWater, cMid, cDeep, cKey, cStone, cMoss;
 varying vec2 vUv;
 ${NOISE}
@@ -19,7 +19,7 @@ float edge(float y, float seed){
   float a = vnoise(vec2(y * .9, seed)) - .5, b = vnoise(vec2(y * 3.1, seed + 9.)) - .5;
   float s = floor(y * 1.7 + seed); float l = hash(vec2(s, seed)) - .5;
   float k = fract(y * 1.7 + seed);
-  return a * .16 + b * .05 + l * .07 * smoothstep(0., .12, k) * smoothstep(1., .9, k);
+  return (a * .16 + b * .05 + l * .07 * smoothstep(0., .12, k) * smoothstep(1., .9, k)) * uWander;
 }
 
 // Ribbons of water. Each strand swells and thins to a point as it falls.
@@ -117,7 +117,7 @@ export class Falls implements StageScene {
         fragmentShader: FALL,
         uniforms: {
           uPaper: { value: paper }, uRes: { value: new Vector2(1, 1) }, uFish: { value: this.fish }, uTime: { value: 0 }, uAspect: { value: 1 },
-          uTravel: { value: 0 }, uLeft: { value: -1 }, uRight: { value: 0 }, uRock: { value: 0.1 },
+          uTravel: { value: 0 }, uLeft: { value: -1 }, uRight: { value: 0 }, uRock: { value: 0.1 }, uWander: { value: 1 },
           cPaper: { value: inkOf('#E6DABD') }, cWater: { value: inkOf('#EFE5CC') }, cMid: { value: inkOf('#7FA898') }, cDeep: { value: inkOf('#2B6A6B') },
           cKey: { value: inkOf('#16292D') }, cStone: { value: inkOf('#514E43') }, cMoss: { value: inkOf('#4C655B') },
         },
@@ -141,13 +141,15 @@ export class Falls implements StageScene {
     if (v.tall) {
       // On a phone the fall is a ribbon down the left margin.
       u.uLeft.value = -a - 0.02
-      u.uRight.value = -a + 0.115
-      u.uRock.value = 0.026
-      this.koi.size = 0.22
+      u.uRight.value = -a + 0.085
+      u.uRock.value = 0.016
+      u.uWander.value = 0.22
+      this.koi.size = 0.19
     } else {
       u.uLeft.value = -a * 0.86
       u.uRight.value = -a * 0.86 + clamp(a * 0.42, 0.42, 0.8)
       u.uRock.value = 0.1
+      u.uWander.value = 1
       this.koi.size = 0.66
     }
     this.lane = (u.uLeft.value + u.uRight.value) / 2

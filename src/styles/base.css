@@ -109,6 +109,16 @@ h2.tag { font-family: var(--body); letter-spacing: 0; }
 .still > div { position: sticky; top: 0; height: 100vh; background-size: cover; background-position: center; }
 .still canvas { width: 100%; height: 100%; object-fit: cover; }
 .is-calm .still, .is-flat .still { display: block; }
+.is-flat .still-sea > div { background-image: url('../assets/posters/sea.webp'); }
+.is-flat .still-pond > div { background-image: url('../assets/posters/pond.webp'); }
+.is-flat .still-falls > div { background-image: url('../assets/posters/falls.webp'); background-position: 0 50%; }
+.is-flat .still-dusk > div { background-image: url('../assets/posters/dusk.webp'); }
+@media (max-aspect-ratio: 9/10) {
+  .is-flat .still-sea > div { background-image: url('../assets/posters/sea-tall.webp'); }
+  .is-flat .still-pond > div { background-image: url('../assets/posters/pond-tall.webp'); }
+  .is-flat .still-falls > div { background-image: url('../assets/posters/falls-tall.webp'); }
+  .is-flat .still-dusk > div { background-image: url('../assets/posters/dusk-tall.webp'); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

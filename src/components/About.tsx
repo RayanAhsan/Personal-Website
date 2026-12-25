@@ -65,7 +65,7 @@ export function About() {
           <span className="eq-frac">
             <span>
               {token('q', 'Q')}
-              {token('k', <>K<sup>T</sup></>)}
+              {token('k', <>K<sup aria-hidden="true">T</sup></>)}
             </span>
             <i aria-hidden="true" />
             <span>

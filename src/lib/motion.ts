@@ -20,11 +20,31 @@ export function startScrolling() {
   gsap.ticker.lagSmoothing(500, 33)
 }
 
-export const holdScroll = (hold: boolean) => (hold ? lenis?.stop() : lenis?.start())
+/** Fonts, the folding screen and the window can all change the page's height. Re-read it when they do. */
+export function keepMeasured() {
+  const main = document.querySelector('main')
+  if (!main) return () => undefined
+  let height = main.offsetHeight
+  let wait = 0
+  const ro = new ResizeObserver(() => {
+    if (Math.abs(main.offsetHeight - height) < 2) return
+    height = main.offsetHeight
+    clearTimeout(wait)
+    wait = window.setTimeout(() => ScrollTrigger.refresh(), 120)
+  })
+  ro.observe(main)
+  return () => {
+    clearTimeout(wait)
+    ro.disconnect()
+  }
+}
 
 /** Smooth scroll to a place in the page, then hand keyboard focus to it. */
-export function goTo(target: HTMLElement | number, focus?: HTMLElement) {
-  const done = () => focus?.focus({ preventScroll: true })
+export function goTo(target: HTMLElement | number, focus?: HTMLElement, after?: () => void) {
+  const done = () => {
+    focus?.focus({ preventScroll: true })
+    after?.()
+  }
   if (lenis) lenis.scrollTo(target, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4), force: true, onComplete: done })
   else {
     const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY

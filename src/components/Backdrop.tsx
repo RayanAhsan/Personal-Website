@@ -2,11 +2,11 @@ import { useEffect, useRef } from 'react'
 import type { SceneName, Stage } from '@/gl/Stage'
 import { calm, gsap, ScrollTrigger } from '@/lib/motion'
 
-const root = document.documentElement
 const later = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 /** Uncover the interface around the picture. */
 const reveal = () => {
+  const root = document.documentElement
   root.classList.add('is-open')
   sessionStorage.setItem('printed', '1')
 }
@@ -16,6 +16,7 @@ export function Backdrop() {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
+    const root = document.documentElement
     let stage: Stage | undefined
     let gone = false
     const undo: (() => void)[] = []

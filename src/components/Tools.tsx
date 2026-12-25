@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Set } from './marks'
 import { toolGroups, type Tool } from '@/content/tools'
 import './tools.css'
@@ -6,6 +6,16 @@ import './tools.css'
 /** The kit, set as an index. Pointing at a tool picks out where it was used. */
 export function Tools() {
   const [on, setOn] = useState<Tool | null>(null)
+  const list = useRef<HTMLDListElement>(null)
+
+  // Keep the label on the page when the tool sits near the right edge.
+  useEffect(() => {
+    const label = list.current?.querySelector<HTMLElement>('.is-this .tool-at')
+    if (!label) return
+    label.style.translate = '0'
+    const over = label.getBoundingClientRect().right - (document.documentElement.clientWidth - 16)
+    if (over > 0) label.style.translate = `${-over}px`
+  }, [on])
 
   return (
     <section id="tools" className="tools solid grain" data-tone="dark" data-ground="#cec5a8" aria-labelledby="tools-title">
@@ -17,7 +27,7 @@ export function Tools() {
           </h2>
           <p className="tools-hint">Point at a tool to see where I used it.</p>
         </header>
-        <dl className={on ? 'is-on' : undefined} onPointerLeave={() => setOn(null)}>
+        <dl ref={list} className={on ? 'is-on' : undefined} onPointerLeave={() => setOn(null)}>
           {toolGroups.map((g) => (
             <div key={g.title}>
               <dt>{g.title}</dt>

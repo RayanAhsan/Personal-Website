@@ -4,6 +4,9 @@ import { goTo, gsap, ScrollTrigger } from '@/lib/motion'
 import { Seal } from './marks'
 import './header.css'
 
+/** While the page is travelling to a section the header stays put. */
+let jumping = false
+
 /** Jump to a section by its id. Shared by the header, the skip link and the footer. */
 export function visit(id: string) {
   const el = document.getElementById(id)
@@ -11,7 +14,8 @@ export function visit(id: string) {
   const heading = el.querySelector<HTMLElement>('h2, h1') ?? el
   heading.tabIndex = -1
   history.replaceState(null, '', id === 'top' ? location.pathname + location.search : `#${id}`)
-  goTo(id === 'top' ? 0 : el, heading)
+  jumping = true
+  goTo(id === 'top' ? 0 : el, heading, () => (jumping = false))
 }
 
 export function Header() {
@@ -39,6 +43,7 @@ export function Header() {
         onUpdate: (s) => {
           const y = s.scroll()
           if (s.direction > 0 ? y < turn : y > turn) turn = y
+          if (jumping) turn = y
           if (y - turn > 90) setAway(true)
           else if (turn - y > 40 || y < 200) setAway(false)
           if (Math.abs(y - turn) > 400) turn = y - Math.sign(y - turn) * 400
@@ -74,7 +79,7 @@ export function Header() {
 
   return (
     <header className={`head ${away && ground ? 'is-away' : ''}`} data-on={tone} style={{ '--ground': ground || 'transparent' } as React.CSSProperties}>
-      <a className="head-seal" href="#top" onClick={go('top')} aria-label="Rayan Ahsan, back to top">
+      <a className="head-seal" data-magnet href="#top" onClick={go('top')} aria-label="Rayan Ahsan, back to top">
         <Seal />
         <span aria-hidden="true">Rayan Ahsan</span>
       </a>
@@ -82,7 +87,7 @@ export function Header() {
         <ul ref={list}>
           {sections.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} onClick={go(s.id)} aria-current={active === s.id ? 'location' : undefined}>
+              <a data-magnet href={`#${s.id}`} onClick={go(s.id)} aria-current={active === s.id ? 'location' : undefined}>
                 {s.label}
               </a>
             </li>

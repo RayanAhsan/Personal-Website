@@ -16,7 +16,7 @@ const RIPPLES = 10
 const WATER = /* glsl */ `
 precision highp float;
 #define R ${RIPPLES}
-uniform sampler2D uPaper; uniform vec2 uRes; uniform float uTime, uAspect, uGlow, uDepth;
+uniform sampler2D uPaper; uniform vec2 uRes; uniform float uTime, uAspect, uGlow, uDepth, uSmall;
 uniform vec4 uRipple[R];
 uniform vec3 cDeep, cMid, cDark, cLine, cEmber, cGlow;
 varying vec2 vUv;
@@ -74,7 +74,7 @@ void main(){
   c = mix(c, cLine, lines * .34);
 
   // Two lanterns somewhere above, out of the picture.
-  float l1 = lantern(q, vec2(uAspect * .80, .26), .20, uTime), l2 = lantern(q, vec2(uAspect * .58, .56), .115, uTime + 7.);
+  float l1 = lantern(q, vec2(uAspect * .80, .26 + uSmall * .3), .20 - uSmall * .08, uTime), l2 = lantern(q, vec2(uAspect * .58, .56 + uSmall * .26), .115 - uSmall * .045, uTime + 7.);
   float l = min(l1, l2);
   float cut = fract(q.y * 30. + sin(q.x * 9. + uTime * .6) * .22);
   float slice = smoothstep(.0, .1, cut) * (1. - smoothstep(.62, .74, cut + .25 * vnoise(vec2(q.x * 6., floor(q.y * 30.)))));
@@ -220,7 +220,7 @@ export class Pond implements StageScene {
         vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
         fragmentShader: WATER,
         uniforms: {
-          uTime: this.press.uTime, uPaper: this.press.uPaper, uRes: this.press.uRes, uAspect: { value: 1 }, uGlow: { value: 1 }, uDepth: { value: 0 },
+          uTime: this.press.uTime, uPaper: this.press.uPaper, uRes: this.press.uRes, uAspect: { value: 1 }, uGlow: { value: 1 }, uDepth: { value: 0 }, uSmall: { value: 0 },
           uRipple: { value: this.ripples },
           cDeep: { value: inkOf('#1C5058') }, cMid: { value: inkOf('#2F746E') }, cDark: { value: inkOf('#0F3039') }, cLine: { value: inkOf('#A7C3AE') },
           cEmber: { value: inkOf('#C2582F') }, cGlow: { value: inkOf('#F0C98A') },
@@ -277,6 +277,7 @@ export class Pond implements StageScene {
     this.camera.updateProjectionMatrix()
     this.press.uRes.value.set(v.width * v.dpr, v.height * v.dpr)
     this.water.material.uniforms.uAspect.value = v.aspect
+    this.water.material.uniforms.uSmall.value = v.tall ? 1 : 0
     this.veil.scale.set(v.aspect * 2.4, 2.4, 1)
     const s = v.tall ? 0.72 : 1
     this.pads[0].scale.set(1.0 * s, 0.83 * s, 1)
@@ -302,7 +303,7 @@ export class Pond implements StageScene {
     // The scene drifts upward a little slower than the page.
     const drift = lerp(-0.12, 0.22, progress)
     this.water.material.uniforms.uDepth.value = drift
-    this.pads[0].position.set(a * 0.93, -0.66 + drift * 1.4 + Math.sin(time * 0.3) * 0.01, 0.2)
+    this.pads[0].position.set(a * 0.93, (this.view.tall ? -1.02 : -0.66) + drift * 1.4 + Math.sin(time * 0.3) * 0.01, 0.2)
     this.pads[1].position.set(-a * 1.0, -0.98 + drift * 1.7 + Math.sin(time * 0.27 + 2) * 0.01, 0.2)
     this.pads[0].rotation.z = 2.5 + Math.sin(time * 0.17) * 0.03
     this.pads[1].rotation.z = 0.5 + Math.sin(time * 0.15 + 1) * 0.03
