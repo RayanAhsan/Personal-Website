@@ -34,7 +34,7 @@ New Japanese text needs its characters added to `scripts/subset-fonts.sh`, becau
 - `src/gl` is the live canvas behind the page. Each drawing is stored as separations (outline, dark, second colour, bare paper) and inked by a shader, the way a woodblock print is made. That is why the opening can print the picture one block at a time, and why the same sea can be printed for morning and for dusk.
 - `src/gl/koi` is the 3D koi: one straight body, bent along a spine in the vertex shader.
 - `src/gl/Stage.ts` runs one scene at a time, pauses when solid sections cover the canvas, and lowers its resolution if a device cannot keep up.
-- `src/prints` holds the six project pictures. They are small 2D canvas programs, and they do what they show: the map runs a real A* search, and the kimono is woven from the real positional encoding matrix.
+- `src/prints` holds the six project pictures, and one more that visitors have to find. They are small 2D canvas programs, and they do what they show: the map runs a real A* search, and the kimono is woven from the real positional encoding matrix.
 - `src/components` is the page itself. `Work.tsx` folds the screen; on phones the same panels hang as scrolls.
 
 Visitors who ask for reduced motion get composed stills and plain scrolling. Without WebGL or scripts, the page falls back to the pictures in `src/assets/posters` and the prerendered HTML.

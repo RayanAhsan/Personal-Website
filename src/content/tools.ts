@@ -69,7 +69,6 @@ export const toolGroups: ToolGroup[] = [
   {
     title: 'Systems and infrastructure',
     tools: [
-      t('AMD ROCm', 'AMD'),
       t('Linux', 'AMD'),
       t('Ansible', 'AMD'),
       t('Docker', 'Movie Recommender', 'Volatility Forecasting'),

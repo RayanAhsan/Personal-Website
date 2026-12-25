@@ -1,4 +1,4 @@
-.tools { background: var(--ivory); color: var(--sumi); padding: 130px var(--edge) 150px; overflow-x: clip; }
+.tools { background: #b14c2e; color: var(--cream); padding: 130px var(--edge) 150px; overflow-x: clip; }
 .tools header { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; }
 .tools-hint { font-weight: 500; }
 @media (hover: none) { .tools-hint { display: none; } }
@@ -8,8 +8,8 @@
 .tools dd ul { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.2vw, 40px); }
 .tools li { font-family: var(--display); font-size: clamp(30px, 4.3vw, 72px); line-height: 1.12; letter-spacing: -0.015em; }
 .tools li button, .tools li > span { position: relative; display: block; padding: 0.04em 0; font-family: inherit; letter-spacing: inherit; line-height: inherit; text-align: left; transition: color 0.35s; }
-.tools .is-on li > * { color: #8f876c; }
-.tools .is-on .is-this > * { color: #a23a24; }
+.tools .is-on li > * { color: #f0b996; }
+.tools .is-on .is-this > * { color: var(--cream); }
 .tool-at {
   position: absolute; left: 0; bottom: calc(100% - 0.02em); z-index: 5; padding: 8px 14px; width: max-content; max-width: min(320px, 70vw);
   background: var(--prussian); color: var(--cream); font: 500 16px/1.35 var(--body); letter-spacing: 0;

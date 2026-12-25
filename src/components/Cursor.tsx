@@ -64,10 +64,14 @@ export function Cursor() {
       first = true
       release()
     }
+    // What was under the pointer may change once it is pressed, so the slip waits for the next move.
+    const press = () => (el.dataset.over = '')
     window.addEventListener('pointermove', move, { passive: true })
+    window.addEventListener('pointerdown', press, { passive: true })
     document.documentElement.addEventListener('pointerleave', hide)
     return () => {
       window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerdown', press)
       document.documentElement.removeEventListener('pointerleave', hide)
       release()
     }

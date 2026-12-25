@@ -29,9 +29,12 @@ export class Stage {
   private stir = 0
   private last = 0
   private clock = 0
+  private lowest = 1
+  /** Average frame time over the current stretch, and what it was before the last cut in resolution. */
   private slow = 0
   private seen = 0
-  private lowest = 1
+  private before = 0
+  private settled = false
   private maxDpr: number
   private disposed = false
   current: SceneName | null = null
@@ -142,18 +145,30 @@ export class Stage {
     this.watch(raw)
   }
 
-  /** If this machine cannot keep up, give up resolution rather than smoothness. */
+  /**
+   * If this machine cannot keep up, give up resolution rather than smoothness. When a cut buys nothing,
+   * the frame rate is held back by something else, such as a battery saver, so sharpness is restored.
+   */
   private watch(raw: number) {
-    if (raw > 0.25 || document.hidden) return
+    if (this.settled || raw > 0.25 || document.hidden) return
     this.seen++
-    if (this.seen < 40) return
-    this.slow = this.slow * 0.96 + raw * 0.04
-    if (this.slow > 0.024 && this.lowest > 0.5) {
-      this.lowest = Math.max(0.5, this.lowest * 0.8)
-      this.slow = 0.012
-      this.seen = 0
-      this.measure()
+    if (this.seen <= 30) return
+    this.slow += raw
+    if (this.seen < 100) return
+    const mean = this.slow / (this.seen - 30)
+    this.seen = 0
+    this.slow = 0
+    if (this.before && mean > this.before * 0.9) {
+      this.lowest = Math.min(1, this.lowest / 0.8)
+      this.settled = true
+    } else if (mean > 0.024 && this.lowest > 0.6) {
+      this.before = mean
+      this.lowest *= 0.8
+    } else {
+      this.before = 0
+      return
     }
+    this.measure()
   }
 
   /** A single composed picture of a scene, for visitors who asked for less motion. */
@@ -165,9 +180,10 @@ export class Stage {
     this.renderer.setSize(view.width, view.height, false)
     s.resize(view)
     const zero = new Vector2()
-    // Let the fish settle into a natural curve before taking the picture.
-    const from = name === 'dusk' ? -0.8 : 0
-    for (let i = 0; i < 240; i++) s.update({ time: from + (name === 'pond' ? i / 20 : 4), dt: 1 / 20, progress: name === 'sea' ? 0 : 0.45, travel, pointer: zero, stir: 0 })
+    // Let the fish settle into a natural curve before taking the picture, and take it while the koi is in view.
+    const from = name === 'pond' ? (view.tall ? 100 : 24) : name === 'dusk' ? 3.2 : 4
+    const frames = name === 'pond' && view.tall ? 130 : 240
+    for (let i = 0; i < frames; i++) s.update({ time: from + (name === 'pond' ? i / 20 : 0), dt: 1 / 20, progress: name === 'sea' ? 0 : 0.45, travel, pointer: zero, stir: 0 })
     this.renderer.render(s.scene, s.camera)
     const out = document.createElement('canvas')
     out.width = view.width

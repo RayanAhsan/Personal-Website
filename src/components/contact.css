@@ -32,7 +32,7 @@
 .letter[data-state='sent'] .stamp svg { transform: rotate(-9deg) scale(1.25); }
 .letter[data-state='sent'] textarea, .letter[data-state='sent'] input { opacity: 0.6; }
 
-.colophon { display: flex; justify-content: space-between; align-items: center; gap: 20px 60px; flex-wrap: wrap; margin: 44px calc(var(--edge) * -1) 0; padding: 22px var(--edge); background: #0f2b33; font-size: 15.5px; line-height: 1.6; }
+.colophon { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 20px 60px; flex-wrap: wrap; margin: 44px calc(var(--edge) * -1) 0; padding: 22px var(--edge); background: #0f2b33; font-size: 15.5px; line-height: 1.6; }
 .colophon p { max-width: 720px; }
 .colophon [lang='ja'] { margin-right: 10px; font-size: 17px; }
 @media (max-width: 900px) {

@@ -12,16 +12,7 @@ const Figures = ({ of }: { of: NonNullable<Post['figures']> }) => (
       <div key={f.label}>
         <dt>{f.label}</dt>
         <dd>
-          {f.value.split(' → ').map((v, i) => (
-            <span key={v}>
-              {i > 0 && (
-                <svg viewBox="0 0 40 14" role="img" aria-label="down to">
-                  <path fill="currentColor" d="M0 6.2c9-.9 18-.8 27.5-.2C26.600 4.100 25.200 2.200 23.900.800 29.500 2.400 35 4.700 40 7.200c-5 2.300-10.300 4.400-16 6.300 1.400-1.700 2.600-3.400 3.400-5.200C18 9 9 8.600 0 7.900Z" />
-                </svg>
-              )}
-              <Set>{v}</Set>
-            </span>
-          ))}
+          <Set>{f.value}</Set>
         </dd>
       </div>
     ))}

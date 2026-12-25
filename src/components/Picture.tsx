@@ -1,24 +1,27 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { calm, gsap } from '@/lib/motion'
 import { prints, type PrintName } from '@/prints'
-import type { Print } from '@/prints/kit'
+import type { Print, PrintMaker } from '@/prints/kit'
 
 export interface PictureHandle {
   play(on: boolean): void
 }
 interface Props {
-  name: PrintName
+  /** One of the project prints, or a print of one's own. */
+  name: PrintName | PrintMaker
   label: string
   /** Run whenever the picture is on screen. Otherwise the parent decides with `play`. */
   auto?: boolean
   /** What the cursor says over the picture. */
   hint?: string
+  /** Start from the first moment instead of from a finished picture. */
+  fresh?: boolean
 }
 
 const type = () => Promise.all([document.fonts.load('400 20px Gloock'), document.fonts.load('700 20px "Shippori Mincho B1"', '夜'), document.fonts.load('700 20px "Zen Kaku Gothic New"')])
 
 /** A live print. It is composed once as soon as it is near the screen, then animated only while in view. */
-export const Picture = forwardRef<PictureHandle, Props>(function Picture({ name, label, auto = false, hint }, handle) {
+export const Picture = forwardRef<PictureHandle, Props>(function Picture({ name, label, auto = false, hint, fresh = false }, handle) {
   const ref = useRef<HTMLCanvasElement>(null)
   const control = useRef<PictureHandle>({ play: () => undefined })
   useImperativeHandle(handle, () => ({ play: (on) => control.current.play(on) }), [])
@@ -44,7 +47,7 @@ export const Picture = forwardRef<PictureHandle, Props>(function Picture({ name,
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       print.resize(w, h)
       // Run ahead so that even a still frame is a finished picture.
-      for (let i = 0; i < 100; i++) print.draw({ t: (time += 1 / 25), dt: 1 / 25, at: null })
+      if (!fresh || calm) for (let i = 0; i < 100; i++) print.draw({ t: (time += 1 / 25), dt: 1 / 25, at: null })
     }
     const tick = (_: number, ms: number) => {
       const dt = Math.min(ms / 1000, 0.05)
@@ -68,7 +71,7 @@ export const Picture = forwardRef<PictureHandle, Props>(function Picture({ name,
         near.disconnect()
         await type()
         if (!alive) return
-        print = prints[name](ctx)
+        print = (typeof name === 'string' ? prints[name] : name)(ctx)
         fit()
         sync()
       },
@@ -111,7 +114,7 @@ export const Picture = forwardRef<PictureHandle, Props>(function Picture({ name,
       canvas.removeEventListener('pointercancel', leave)
       canvas.removeEventListener('click', tap)
     }
-  }, [name, auto])
+  }, [name, auto, fresh])
 
   return <canvas ref={ref} role="img" aria-label={label} data-hint={hint} />
 })

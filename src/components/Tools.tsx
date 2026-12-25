@@ -18,7 +18,7 @@ export function Tools() {
   }, [on])
 
   return (
-    <section id="tools" className="tools solid grain" data-tone="dark" data-ground="#cec5a8" aria-labelledby="tools-title">
+    <section id="tools" className="tools solid grain" data-tone="light" data-ground="#b14c2e" aria-labelledby="tools-title">
       <div className="scallop" aria-hidden="true" />
       <div className="tools-in">
         <header>

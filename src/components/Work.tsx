@@ -108,6 +108,13 @@ export function Work() {
     return () => m.removeEventListener('change', change)
   }, [])
 
+  /** Travel to a project and hand it the keyboard. */
+  const jump = (i: number) => {
+    const track = root.current!.querySelector<HTMLElement>('.byobu-track')!
+    const heading = root.current!.querySelector<HTMLElement>(`#${projects[i].id}-title`)!
+    goTo(track.getBoundingClientRect().top + window.scrollY + spreadAt(i) * window.innerHeight, heading)
+  }
+
   // The folding screen
   useEffect(() => {
     if (!folded) return
@@ -189,6 +196,12 @@ export function Work() {
       if (next !== active) {
         active = next
         setNow(next)
+        leaves.forEach((l, i) => {
+          const away = Math.floor(i / 2) !== active
+          l.classList.toggle('is-away', away)
+          if (away) l.dataset.hint = `Open ${projects[Math.floor(i / 2)].title}`
+          else delete l.dataset.hint
+        })
         pictures.current.forEach((h, i) => h?.play(on && i === active))
       }
     }
@@ -232,17 +245,29 @@ export function Work() {
       draw()
     }
 
+    // Any other panel is a way to its project. Its own links and picture wait until it is open.
+    const open = (e: MouseEvent) => {
+      const i = leaves.indexOf((e.target as HTMLElement).closest<HTMLElement>('.leaf')!)
+      const spread = Math.floor(i / 2)
+      if (i < 0 || spread === active) return
+      e.preventDefault()
+      e.stopPropagation()
+      jump(spread)
+    }
+
     place()
     const st = ScrollTrigger.create({ trigger: track, start: 'top bottom', end: 'bottom top', onToggle: (s) => run(s.isActive), onRefresh: (s) => (place(), run(s.isActive)) })
     p = clamp((window.scrollY - top) / vh, 0, TOTAL)
     draw()
     if (finePointer) window.addEventListener('pointermove', move, { passive: true })
     screen.addEventListener('focusin', focus)
+    screen.addEventListener('click', open, true)
     return () => {
       run(false)
       st.kill()
       window.removeEventListener('pointermove', move)
       screen.removeEventListener('focusin', focus)
+      screen.removeEventListener('click', open, true)
       leaves.forEach((l) => l.removeAttribute('style'))
       shades.forEach((s) => s.remove())
       ;[screen, title].forEach((e) => e.removeAttribute('style'))
@@ -261,12 +286,6 @@ export function Work() {
     return () => ctx.revert()
   }, [folded])
 
-  const jump = (i: number) => {
-    const track = root.current!.querySelector<HTMLElement>('.byobu-track')!
-    const heading = root.current!.querySelector<HTMLElement>(`#${projects[i].id}-title`)!
-    goTo(track.getBoundingClientRect().top + window.scrollY + spreadAt(i) * window.innerHeight, heading)
-  }
-
   return (
     <section ref={root} id="work" className={`work solid ${folded ? 'is-folded' : 'is-hung'}`} data-tone="light" data-ground={folded ? undefined : '#35291f'} data-nav="work" aria-labelledby="work-title">
       <div className="scallop" aria-hidden="true" />
@@ -277,7 +296,7 @@ export function Work() {
               <span lang="ja">作品</span>Selected work
             </p>
             <h2 id="work-title">Six things I built, and why they work the way they do</h2>
-            {folded && <p className="work-note">Folding screens like this one are read from right to left.</p>}
+            {folded && <p className="work-note">Read it from right to left. Scroll, or click a panel to open it.</p>}
           </div>
           <div className="byobu-stage">
             <ol className="byobu">

@@ -142,49 +142,70 @@ function drawPads(ctx: CanvasRenderingContext2D, k: Inks, seed: number, flower: 
   pile(ctx, [heart], k.mid, k.key, 3)
 }
 
-/** One fish with somewhere to be. The body trails the head like a rope. */
-class Swimmer {
-  readonly koi: Koi
-  readonly head = new Vector2()
-  private heading: number
-  private readonly trail: Vector2[]
+/** The sharpest fold the body allows between two neighbouring joints, in radians. */
+const BEND = 0.13
+const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
 
-  constructor(koi: Koi, x: number, y: number, heading: number, private readonly pace: number, private readonly agility: number) {
-    this.koi = koi
+/**
+ * One fish with somewhere to be. It leans into a turn, never turns tighter than its own body can
+ * bend, and glides on past its goal rather than pivoting around it.
+ */
+class Swimmer {
+  readonly head = new Vector2()
+  private readonly goal = new Vector2()
+  private readonly trail: Vector2[]
+  /** How fast the heading is changing, and how fast the fish is moving. Both only ever ease. */
+  private turn = 0
+  private speed: number
+  /** Where the tail is in its stroke. Added up frame by frame, so a change of pace never makes it skip. */
+  private beat = 0
+
+  constructor(readonly koi: Koi, x: number, y: number, private heading: number, private readonly pace: number) {
     this.head.set(x, y)
-    this.heading = heading
+    this.goal.set(x, y)
+    this.speed = pace
     this.trail = Array.from({ length: koi.joints }, (_, i) => new Vector2(x - Math.cos(heading) * Koi.at(i) * koi.size, y - Math.sin(heading) * Koi.at(i) * koi.size))
   }
 
-  steer(tx: number, ty: number, dt: number, hurry = 1) {
-    const want = Math.atan2(ty - this.head.y, tx - this.head.x)
-    let d = want - this.heading
-    d = Math.atan2(Math.sin(d), Math.cos(d))
-    this.heading += clamp(d, -1, 1) * this.agility * dt * (0.6 + hurry * 0.4)
-    const speed = this.pace * hurry * (1 - 0.35 * Math.min(Math.abs(d), 1))
-    this.head.x += Math.cos(this.heading) * speed * dt
-    this.head.y += Math.sin(this.heading) * speed * dt
+  swim(tx: number, ty: number, dt: number, hurry = 1) {
+    const { head, goal, koi } = this
+    goal.x += (tx - goal.x) * (1 - Math.exp(-dt * 1.1))
+    goal.y += (ty - goal.y) * (1 - Math.exp(-dt * 1.1))
+    const far = Math.hypot(goal.x - head.x, goal.y - head.y)
+    let off = wrap(Math.atan2(goal.y - head.y, goal.x - head.x) - this.heading)
+    // With the goal behind it, either way round will do: keep to the one already begun.
+    if (Math.abs(off) > 2.3 && Math.abs(this.turn) > 0.02) off = Math.abs(off) * Math.sign(this.turn)
+    const tightest = this.speed / (koi.size * 0.78)
+    const want = clamp(off * 0.8, -1, 1) * tightest * smooth(0.06, 0.6, far)
+    this.turn += (want - this.turn) * (1 - Math.exp(-dt * 1.5))
+    this.speed += (this.pace * hurry - this.speed) * (1 - Math.exp(-dt * 0.7))
+    this.heading += this.turn * dt
+    head.x += Math.cos(this.heading) * this.speed * dt
+    head.y += Math.sin(this.heading) * this.speed * dt
+    this.beat += dt * (0.62 + 0.42 * (this.speed / this.pace))
+    this.pose()
   }
 
-  pose(time: number, sway = 1) {
-    const { koi, trail } = this
+  private pose() {
+    const { koi, trail, beat } = this
     trail[0].copy(this.head)
     const gap = (Koi.at(1) - Koi.at(0)) * koi.size
+    let along = this.heading + Math.PI
     for (let i = 1; i < trail.length; i++) {
-      const dx = trail[i].x - trail[i - 1].x
-      const dy = trail[i].y - trail[i - 1].y
-      const l = Math.hypot(dx, dy) || 1
-      // Resist folding: blend the rope's direction with a straight line back from the head.
-      trail[i].set(trail[i - 1].x + (dx / l) * gap, trail[i - 1].y + (dy / l) * gap)
+      // Each joint is towed by the one before it, and may only fold so far.
+      const pull = Math.atan2(trail[i].y - trail[i - 1].y, trail[i].x - trail[i - 1].x)
+      along += clamp(wrap(pull - along), -BEND, BEND)
+      trail[i].set(trail[i - 1].x + Math.cos(along) * gap, trail[i - 1].y + Math.sin(along) * gap)
     }
     for (let i = 0; i < trail.length; i++) {
       const a = trail[Math.max(i - 1, 0)]
       const b = trail[Math.min(i + 1, trail.length - 1)]
       const l = Math.hypot(b.x - a.x, b.y - a.y) || 1
-      const wag = undulate(Koi.at(i), time, sway) * koi.size
+      const z = Koi.at(i)
+      const wag = undulate(z, beat) * koi.size * (z > 1 ? lerp(0.8, 0.55, (z - 1) / 0.56) : 0.8)
       koi.points[i].set(trail[i].x - ((b.y - a.y) / l) * wag, trail[i].y + ((b.x - a.x) / l) * wag, koi.group.userData.depth ?? 0)
     }
-    koi.frame(UP, time * sway)
+    koi.frame(UP, beat)
   }
 }
 const UP = new Vector3(0, -0.1, 1).normalize()
@@ -241,12 +262,13 @@ export class Pond implements StageScene {
     }
 
     const shadow = { opacity: 0.4, shift: [0.09, -0.14, -0.3] as [number, number, number] }
-    this.lead = new Swimmer(new Koi({ size: 0.78, seed: 4.2, outline: 0.0042, shadow }), -0.4, 2.1, -1.4, 0.3, 1.5)
+    this.lead = new Swimmer(new Koi({ size: 0.78, seed: 4.2, outline: 0.0042, shadow }), -0.3, 1.3, -1.35, 0.25)
     this.school = [
-      new Swimmer(new Koi({ size: 0.36, seed: 9.1, outline: 0.006, shadow, detail: 0.6 }), 0.7, -0.5, 2.6, 0.16, 0.9),
-      new Swimmer(new Koi({ size: 0.28, seed: 15.4, outline: 0.007, shadow, detail: 0.6 }), 0.9, -0.2, 2.9, 0.14, 1.0),
+      new Swimmer(new Koi({ size: 0.36, seed: 9.1, outline: 0.006, shadow, detail: 0.6 }), 1.3, -0.5, 2.0, 0.13),
+      new Swimmer(new Koi({ size: 0.28, seed: 15.4, outline: 0.007, shadow, detail: 0.6 }), 1.5, 0.1, -1.9, 0.11),
     ]
     this.lead.koi.order = 8
+    this.lead.koi.uniforms.uTint.value = inkOf('#1C5058')
     this.scene.add(this.lead.koi.group)
     this.school.forEach((f, i) => {
       f.koi.order = 5 + i
@@ -282,7 +304,7 @@ export class Pond implements StageScene {
     const s = v.tall ? 0.72 : 1
     this.pads[0].scale.set(1.0 * s, 0.83 * s, 1)
     this.pads[1].scale.set(0.8 * s, -0.66 * s, 1)
-    this.lead.koi.size = v.tall ? 0.56 : 0.78
+    this.lead.koi.size = v.tall ? 0.48 : 0.78
   }
 
   ripple(x: number, y: number, strength: number) {
@@ -320,17 +342,22 @@ export class Pond implements StageScene {
     }
 
     // Left alone the koi keeps a slow figure of eight on the open side of the water; it comes when called.
+    // The words begin on the left and end on the right, so it changes sides once to stay out from under them.
+    // A phone has no second side. There it swims a long loop, and dives deeper while there is something to read.
+    const tall = this.view.tall
+    const cross = tall ? 0 : smooth(0.48, 0.6, progress)
     const follow = smooth(3.4, 0.4, time - this.lastTouch)
-    const lane = this.view.tall ? 0.15 : 0.42
-    const tx = lerp(a * lane + Math.sin(time * 0.23) * a * 0.42, px, follow * 0.85)
-    const ty = lerp(Math.sin(time * 0.46) * 0.5 + drift, py, follow * 0.85)
+    const wx = tall ? Math.cos(time * 0.3) * a * 0.8 : a * lerp(0.42, -0.56, cross) + Math.sin(time * 0.21) * a * lerp(0.38, 0.24, cross)
+    const wy = tall ? Math.sin(time * 0.3) * 0.78 : Math.sin(time * 0.42) * 0.46 - cross * 0.2
+    const tx = lerp(wx, px, follow * 0.85)
+    const ty = lerp(wy + drift, py, follow * 0.85)
+    this.lead.koi.uniforms.uTintAmount.value = tall ? 0.5 * smooth(0.3, 0.42, progress) * smooth(0.95, 0.85, progress) : 0
     const far = Math.hypot(tx - this.lead.head.x, ty - this.lead.head.y)
-    this.lead.steer(tx, ty, dt, 0.75 + clamp(far, 0, 1.6) * (0.8 + follow * 0.7))
-    this.lead.pose(time, 1 + far * 0.25)
+    this.lead.swim(tx, ty, dt, 0.9 + follow * 0.75 * smooth(0.2, 1.3, far))
     this.school.forEach((f, i) => {
       const q = i * 1.9 + 1
-      f.steer(a * 0.45 + Math.sin(time * 0.19 + q) * a * 0.62, Math.cos(time * 0.31 + q) * 0.75 + drift, dt)
-      f.pose(time + i * 3, 1.1)
+      const [lane, reach] = tall ? [0.45, 0.62] : [0.88, 0.2]
+      f.swim(a * lane + Math.sin(time * 0.13 + q) * a * reach, Math.cos(time * 0.17 + q) * 0.75 + drift, dt)
     })
     this.petals.mesh.material.uniforms.uBounds.value.set(a * 1.1, 1.15, 0.03)
     this.petals.update(time)

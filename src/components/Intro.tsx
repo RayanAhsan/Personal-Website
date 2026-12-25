@@ -28,8 +28,12 @@ export function Intro() {
       <div className="intro-body">
         <p>Most of my work sits where a model meets the software around it.</p>
         <p>
-          At AMD that means agents that find out why a GPU test failed, and show their evidence. Outside work it has meant a cane that says what is
-          in front of it, a language model tuned on cardiology questions, and a Transformer I wrote out by hand to see how it holds together.
+          At AMD I work on ROCm (Radeon Open Compute), the company’s open-source software stack for GPU computing. I help test and edit the
+          libraries inside it, and I contribute to the internal tools that keep this game-changer for GPUs and AI moving forward.
+        </p>
+        <p>
+          On the side I’m deep into generative AI and try to keep up with the newest research papers. It’s a losing race. I look up from one, and
+          somehow somebody has announced a solution to another Millennium Prize problem.
         </p>
       </div>
     </section>

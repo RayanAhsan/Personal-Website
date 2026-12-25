@@ -22,11 +22,7 @@ export const posts: Post[] = [
     to: 'now',
     place: 'Markham, Ontario',
     lead: 'When a GPU test fails, someone has to find out why. I build the tools that do the first pass.',
-    figures: [
-      { value: '5 h → 2 h', label: 'to triage a coverage cycle, a 60% cut' },
-      { value: '130', label: 'Jira tickets drafted, 86% confirmed correct' },
-      { value: '70+', label: 'ROCm components mapped by the dependency graph' },
-    ],
+    figures: [{ value: '70+', label: 'ROCm components mapped by the dependency-graph tool I built' }],
     points: [
       'Built root-cause analysis for test failures with LangGraph and Claude Opus 5.6, running up to five specialist subagents in parallel. It drafts the ticket, clusters related failures and matches them to known issues.',
       'Wrote a diagnostic agent on four Model Context Protocol tools. It has to cite its evidence, and it needs approval before any high-risk action.',

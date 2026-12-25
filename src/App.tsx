@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { About } from './components/About'
 import { AlsoBuilt } from './components/AlsoBuilt'
 import { Backdrop } from './components/Backdrop'
 import { Contact } from './components/Contact'
@@ -35,7 +34,6 @@ export default function App() {
         <Work />
         <AlsoBuilt />
         <Experience />
-        <About />
         <Tools />
         <Contact />
       </main>

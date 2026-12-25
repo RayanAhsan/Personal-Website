@@ -4,6 +4,7 @@ import { byHand, post, type Letter } from '@/lib/mail'
 import { calm, gsap } from '@/lib/motion'
 import { Still } from './Backdrop'
 import { visit } from './Header'
+import { Lurker } from './Lurker'
 import { Lines } from './Lines'
 import { Arrow, Seal } from './marks'
 import './contact.css'
@@ -119,6 +120,7 @@ export function Contact() {
       </div>
 
       <footer className="colophon">
+        <Lurker />
         <p>
           <span lang="ja">奥付</span> © 2026 Rayan Ahsan. Every picture on this page is drawn by code, in WebGL and canvas. Set in
           Gloock, Zen Kaku Gothic New and Shippori Mincho.

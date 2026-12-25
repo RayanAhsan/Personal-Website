@@ -53,6 +53,16 @@ export function goTo(target: HTMLElement | number, focus?: HTMLElement, after?: 
   }
 }
 
+/** Keep the page still while something is open over it. */
+export function holdScroll(on: boolean) {
+  const page = document.documentElement
+  // Where the scrollbar takes up room, keep that room so nothing shifts sideways.
+  page.style.scrollbarGutter = on && window.innerWidth > page.clientWidth ? 'stable' : ''
+  page.classList.toggle('is-held', on)
+  if (on) lenis?.stop()
+  else lenis?.start()
+}
+
 /** Move there at once. Used when the keyboard is in charge and focus must never land off screen. */
 export function jumpTo(y: number) {
   if (lenis) lenis.scrollTo(y, { immediate: true, force: true })
