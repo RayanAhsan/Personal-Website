@@ -1,0 +1,26 @@
+.also { background: #d9c9a2; color: var(--sumi); padding: 120px var(--edge) 130px; }
+.also ul { margin-top: 44px; border-top: 1.5px solid; }
+.also li { border-bottom: 1.5px solid var(--sumi); }
+.also a {
+  position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 3fr); gap: 8px 40px; align-items: baseline;
+  padding: 26px 0; text-decoration: none; isolation: isolate; transition: color 0.35s, padding 0.7s var(--ease);
+}
+.also a::before {
+  content: ''; position: absolute; z-index: -1; inset: -1.5px calc(var(--edge) * -1); background: var(--prussian);
+  clip-path: polygon(0 0, 0 0, 0 0, 0 25%, 0 50%, 0 75%, 0 100%, 0 100%); transition: clip-path 0.75s var(--ease);
+}
+.also h3 { font-size: clamp(28px, 3vw, 46px); display: flex; align-items: baseline; gap: 0.35em; }
+.also h3 svg { width: 0.42em; height: 0.42em; flex: none; opacity: 0; transform: translate(-0.3em, 0.3em); transition: opacity 0.3s, transform 0.6s var(--ease); }
+.also-tools { display: flex; justify-content: space-between; gap: 20px; font-weight: 500; font-size: 16px; }
+.also-tools span { font-family: var(--display); font-size: 19px; line-height: 1; }
+@media (hover: hover) {
+  .also a:hover { color: var(--cream); padding-left: 14px; }
+  .also a:hover::before { clip-path: polygon(0 0, 99% 0, 98.4% 14%, 99.6% 30%, 98.1% 52%, 99.3% 74%, 98.6% 100%, 0 100%); }
+  .also a:hover h3 svg { opacity: 1; transform: none; }
+}
+.also a:focus-visible { outline-offset: 0; }
+@media (max-width: 860px) {
+  .also { padding-block: 84px 96px; }
+  .also a { grid-template-columns: 1fr; padding: 22px 0; }
+  .also h3 svg { opacity: 1; transform: none; }
+}

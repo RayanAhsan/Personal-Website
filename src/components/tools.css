@@ -1,0 +1,23 @@
+.tools { background: var(--ivory); color: var(--sumi); padding: 130px var(--edge) 150px; }
+.tools header { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; }
+.tools-hint { font-weight: 500; }
+@media (hover: none) { .tools-hint { display: none; } }
+.tools dl { margin-top: 56px; display: grid; gap: 40px; }
+.tools dl > div { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 10px 34px; padding-top: 20px; border-top: 1.5px solid; }
+.tools dt { font-weight: 500; line-height: 1.35; padding-top: 0.7em; }
+.tools dd ul { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.2vw, 40px); }
+.tools li { font-family: var(--display); font-size: clamp(30px, 4.3vw, 72px); line-height: 1.12; letter-spacing: -0.015em; }
+.tools li button, .tools li > span { position: relative; display: block; padding: 0.04em 0; font-family: inherit; letter-spacing: inherit; line-height: inherit; text-align: left; transition: color 0.35s; }
+.tools .is-on li > * { color: #8f876c; }
+.tools .is-on .is-this > * { color: #a23a24; }
+.tool-at {
+  position: absolute; left: 0; bottom: calc(100% - 0.02em); z-index: 5; padding: 8px 14px; width: max-content; max-width: min(320px, 70vw);
+  background: var(--prussian); color: var(--cream); font: 500 16px/1.35 var(--body); letter-spacing: 0;
+  clip-path: inset(0 100% 0 0); visibility: hidden; transition: clip-path 0.45s var(--ease), visibility 0s 0.45s; pointer-events: none;
+}
+.tools .is-this .tool-at { clip-path: inset(0); visibility: visible; transition: clip-path 0.45s var(--ease); }
+@media (max-width: 860px) {
+  .tools { padding-block: 96px 110px; }
+  .tools dl > div { grid-template-columns: 1fr; }
+  .tools dt { padding-top: 0; }
+}

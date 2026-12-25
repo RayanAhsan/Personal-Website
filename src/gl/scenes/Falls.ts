@@ -141,9 +141,9 @@ export class Falls implements StageScene {
     if (v.tall) {
       // On a phone the fall is a ribbon down the left margin.
       u.uLeft.value = -a - 0.02
-      u.uRight.value = -a + 0.17
-      u.uRock.value = 0.035
-      this.koi.size = 0.3
+      u.uRight.value = -a + 0.115
+      u.uRock.value = 0.026
+      this.koi.size = 0.22
     } else {
       u.uLeft.value = -a * 0.86
       u.uRight.value = -a * 0.86 + clamp(a * 0.42, 0.42, 0.8)

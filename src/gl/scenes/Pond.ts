@@ -7,6 +7,7 @@ import { Koi, undulate } from '../koi/Koi'
 import { ink, inkOf } from '../palette'
 import { Petals } from '../petals'
 import { block, printLayer, SEPARATION, type PressUniforms, type PrintColours } from '../print'
+import { MORNING } from './Sea'
 import type { Frame, StageAssets, StageScene, Viewport } from './types'
 
 const D = 4
@@ -73,7 +74,7 @@ void main(){
   c = mix(c, cLine, lines * .34);
 
   // Two lanterns somewhere above, out of the picture.
-  float l1 = lantern(q, vec2(uAspect * .74, .52), .20, uTime), l2 = lantern(q, vec2(uAspect * .47, .80), .115, uTime + 7.);
+  float l1 = lantern(q, vec2(uAspect * .80, .26), .20, uTime), l2 = lantern(q, vec2(uAspect * .58, .56), .115, uTime + 7.);
   float l = min(l1, l2);
   float cut = fract(q.y * 30. + sin(q.x * 9. + uTime * .6) * .22);
   float slice = smoothstep(.0, .1, cut) * (1. - smoothstep(.62, .74, cut + .25 * vnoise(vec2(q.x * 6., floor(q.y * 30.)))));
@@ -196,6 +197,8 @@ export class Pond implements StageScene {
   private readonly pads: ReturnType<typeof printLayer>[] = []
   private readonly textures: Texture[] = []
   private readonly petals: Petals
+  /** The tide of the first scene, still printed over this one while it clears. */
+  private readonly veil: ReturnType<typeof printLayer>
   private readonly lead: Swimmer
   private readonly school: Swimmer[]
   private readonly ripples = Array.from({ length: RIPPLES }, () => new Vector4(0, 0, -99, 0))
@@ -256,6 +259,15 @@ export class Pond implements StageScene {
     this.petals.mesh.material.uniforms.uWind.value.set(-0.012, -0.007)
     this.petals.mesh.renderOrder = 10
     this.scene.add(this.petals.mesh)
+
+    const flat = block(8, 8, 1, (x) => {
+      x.fillStyle = SEPARATION.deep
+      x.fillRect(0, 0, 8, 8)
+    })
+    this.textures.push(flat)
+    this.veil = printLayer(flat, MORNING.water, this.press)
+    this.veil.renderOrder = 99
+    this.scene.add(this.veil)
   }
 
   resize(v: Viewport) {
@@ -265,6 +277,7 @@ export class Pond implements StageScene {
     this.camera.updateProjectionMatrix()
     this.press.uRes.value.set(v.width * v.dpr, v.height * v.dpr)
     this.water.material.uniforms.uAspect.value = v.aspect
+    this.veil.scale.set(v.aspect * 2.4, 2.4, 1)
     const s = v.tall ? 0.72 : 1
     this.pads[0].scale.set(1.0 * s, 0.83 * s, 1)
     this.pads[1].scale.set(0.8 * s, -0.66 * s, 1)
@@ -289,9 +302,9 @@ export class Pond implements StageScene {
     // The scene drifts upward a little slower than the page.
     const drift = lerp(-0.12, 0.22, progress)
     this.water.material.uniforms.uDepth.value = drift
-    this.pads[0].position.set(-a * 0.92, -0.64 + drift * 1.4 + Math.sin(time * 0.3) * 0.01, 0.2)
-    this.pads[1].position.set(a * 0.95, -0.74 + drift * 1.7 + Math.sin(time * 0.27 + 2) * 0.01, 0.2)
-    this.pads[0].rotation.z = Math.sin(time * 0.17) * 0.03
+    this.pads[0].position.set(a * 0.93, -0.66 + drift * 1.4 + Math.sin(time * 0.3) * 0.01, 0.2)
+    this.pads[1].position.set(-a * 1.0, -0.98 + drift * 1.7 + Math.sin(time * 0.27 + 2) * 0.01, 0.2)
+    this.pads[0].rotation.z = 2.5 + Math.sin(time * 0.17) * 0.03
     this.pads[1].rotation.z = 0.5 + Math.sin(time * 0.15 + 1) * 0.03
 
     const px = pointer.x * a
@@ -320,12 +333,15 @@ export class Pond implements StageScene {
     })
     this.petals.mesh.material.uniforms.uBounds.value.set(a * 1.1, 1.15, 0.03)
     this.petals.update(time)
+    this.veil.material.uniforms.uFade.value = 1 - smooth(0.0, 0.17, progress)
+    this.veil.visible = progress < 0.18
   }
 
   dispose() {
     this.textures.forEach((t) => t.dispose())
     this.pads.forEach((p) => p.material.dispose())
     this.water.material.dispose()
+    this.veil.material.dispose()
     this.lead.koi.dispose()
     this.school.forEach((f) => f.koi.dispose())
     this.petals.dispose()

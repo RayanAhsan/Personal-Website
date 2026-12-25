@@ -1,0 +1,32 @@
+.hero { position: relative; height: 205vh; }
+.hero-frame { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+.is-calm .hero, .is-flat .hero { height: 100vh; height: 100svh; }
+
+/* The name slip a print carries in its corner: washi, a double rule, and a red cartouche. */
+.slip {
+  position: absolute; left: var(--edge); bottom: clamp(20px, 5vh, 56px); display: flex; align-items: stretch;
+  width: min(480px, calc(100vw - var(--edge) * 2)); padding: 7px; background: #efe5cc; color: var(--sumi);
+  box-shadow: 0 1px 0 rgb(31 33 30 / 0.5), 0 14px 30px -14px rgb(12 28 33 / 0.6);
+  transform-origin: 20% 100%;
+}
+.slip::after { content: ''; position: absolute; inset: 4px; border: 1.5px solid var(--sumi); outline: 0.75px solid var(--sumi); outline-offset: -4.5px; pointer-events: none; }
+.slip-name {
+  writing-mode: vertical-rl; flex: none; display: grid; place-items: center; padding: 12px 9px; margin: 3px 0 3px 3px;
+  background: var(--vermilion); color: var(--cream); font-size: 14px; letter-spacing: 0.12em; line-height: 1;
+}
+.slip-text { padding: 15px 20px 16px 20px; }
+.slip-line { font-family: var(--display); font-size: clamp(22px, 1.9vw, 28px); line-height: 1.16; letter-spacing: -0.005em; }
+.slip-role { margin-top: 10px; font-size: 15px; line-height: 1.45; font-weight: 500; color: #3c3a32; }
+html:not(.is-open) .slip { clip-path: inset(0 0 100% 0); }
+.slip { clip-path: inset(-40px -40px -60px -40px); transition: clip-path 1.3s var(--ease); }
+
+.hero-hint {
+  position: absolute; right: var(--edge); bottom: clamp(20px, 5vh, 56px); padding: 8px 14px; font-size: 15px; font-weight: 500; line-height: 1.2;
+  color: var(--cream); background: var(--prussian); transition: opacity 1s 0.6s;
+}
+html:not(.is-open) .hero-hint { opacity: 0; }
+@media (max-width: 720px) {
+  .hero-hint { display: none; }
+  .slip-line { font-size: 23px; }
+  .slip-role { font-size: 14px; }
+}

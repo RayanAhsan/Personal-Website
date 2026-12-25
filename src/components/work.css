@@ -1,0 +1,106 @@
+:root {
+  --seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Cg fill='none' stroke='%23fbf1dc' stroke-opacity='.5' stroke-width='1.1'%3E%3Cpath d='M0 16a16 16 0 0 1 32 0M5 16a11 11 0 0 1 22 0M10 16a6 6 0 0 1 12 0'/%3E%3Cpath d='M-16 8a16 16 0 0 1 32 0' /%3E%3Cpath d='M16 8a16 16 0 0 1 32 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+.work { background: var(--room); color: var(--cream); }
+
+/* One section laps over the next like the scales of a wave pattern. */
+.scallop { position: absolute; left: 0; right: 0; bottom: 100%; height: 26px; pointer-events: none; background: inherit; mask: radial-gradient(circle at 26px 26px, #000 25.5px, transparent 26px) 0 0 / 52px 26px repeat-x; -webkit-mask: radial-gradient(circle at 26px 26px, #000 25.5px, transparent 26px) 0 0 / 52px 26px repeat-x; }
+
+/* ---------- Leaves ---------- */
+.leaf { margin: 0; color: var(--sumi); }
+.leaf-in { position: relative; height: 100%; background: #ece1c7; }
+.leaf-art .leaf-in { display: flex; flex-direction: column; background: var(--sumi); }
+.leaf-art canvas { flex: 1; min-height: 0; width: 100%; touch-action: pan-y; }
+.leaf-art figcaption { flex: none; padding: 11px 16px 12px; background: #ece1c7; color: #35322a; font-size: 14.5px; line-height: 1.45; border-top: 1.5px solid var(--sumi); }
+.hint { font-style: normal; font-weight: 700; white-space: nowrap; }
+@media (hover: none) { .hint { display: none; } }
+
+[data-tone-of='washi'] { --cloth: #2f6b70; }
+[data-tone-of='sand'] { --cloth: #a65f52; }
+[data-tone-of='indigo'] { --cloth: #1f4a55; }
+[data-tone-of='ivory'] { --cloth: #8d6449; }
+[data-tone-of='terracotta'] { --cloth: #a9492d; }
+[data-tone-of='forest'] { --cloth: #4c655b; }
+
+.sheet { --t: 1rem; font-size: var(--t); line-height: 1.55; display: flex; flex-direction: column; }
+.sheet header { position: relative; padding-right: 3.2em; }
+.sheet h3 { font-size: 3.15em; line-height: 0.98; }
+.sheet h3:focus { outline: none; }
+.sheet .kind { margin-top: 0.65em; font-weight: 500; font-size: 1em; line-height: 1.42; color: #4a463b; }
+.sheet .no { position: absolute; right: 0; top: 0; writing-mode: vertical-rl; font-size: 1.12em; line-height: 1; letter-spacing: 0.08em; padding: 0.7em 0.45em; color: var(--cream); background: var(--vermilion); }
+.figures { display: flex; gap: 1.6em; padding: 0.85em 0; border-block: 1.5px solid var(--sumi); }
+.figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; flex: 1 1 0; }
+.figures > div:only-child { flex-direction: row-reverse; align-items: baseline; justify-content: flex-end; gap: 1em; }
+.figures dd { font-family: var(--display); font-size: 2.05em; line-height: 1.05; color: #a23a24; white-space: nowrap; }
+.figures dt { margin-top: 0.3em; font-size: 0.92em; line-height: 1.35; }
+.case { display: grid; gap: 0.72em; }
+.case b { margin-right: 0.35em; color: #a23a24; }
+.path { display: flex; flex-wrap: wrap; font-weight: 700; font-size: 0.95em; line-height: 1.3; row-gap: 0.4em; }
+.path li { display: flex; align-items: center; }
+.path li + li::before { content: ''; width: 2.1em; height: 0.62em; margin: 0 0.6em; background: currentColor; clip-path: polygon(0 42%, 80% 46%, 72% 8%, 100% 52%, 70% 100%, 80% 58%, 0 62%); }
+.sheet footer { font-size: 0.95em; line-height: 1.4; }
+.stack { color: #4a463b; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.6em; }
+.links small { font-size: 0.95em; color: #4a463b; flex: 1 1 12em; }
+
+/* ---------- Folding screen ---------- */
+.is-folded .byobu-room { position: sticky; top: 0; height: 100vh; overflow: clip; }
+.is-folded .byobu-room::before {
+  content: ''; position: absolute; inset: 0; background-image: var(--fleck); background-size: 320px; opacity: 0.5; pointer-events: none;
+}
+.is-folded .work-title { position: absolute; z-index: 2; left: var(--edge); right: var(--edge); top: calc(var(--head) + 5vh); }
+.is-folded .work-title h2 { margin-top: 26px; font-size: clamp(44px, 6.3vw, 116px); max-width: 14em; }
+.work-note { position: absolute; right: 0; top: 0; font-weight: 500; font-size: 17px; line-height: 1; }
+.byobu-stage { --lw: min(43vw, 800px); --lh: min(calc(100vh - 128px), 880px); }
+.is-folded .byobu-stage { position: absolute; inset: 0; perspective: 2000px; perspective-origin: 50% 50%; }
+.is-folded .byobu { position: absolute; left: 50%; top: calc(50% + 6px); width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.is-folded .byobu > li { display: contents; }
+.is-folded .byobu > .byobu-floor {
+  display: block; position: absolute; left: 0; top: 0; width: 900px; height: 520px; backface-visibility: visible;
+  background: linear-gradient(#2a1f17, #2a1f17) 0 0 / 100% 3px repeat-y, repeating-linear-gradient(0deg, #2a1f17 0 2px, #4b3a2b 2px 63px, #2a1f17 63px 65px), #4b3a2b;
+}
+.is-folded .leaf {
+  position: absolute; left: 0; top: calc(var(--lh) / -2); width: var(--lw); height: var(--lh);
+  transform-origin: 100% 50%; padding: 22px 18px; background: var(--cloth) var(--seigaiha);
+  box-shadow: inset 0 0 0 6px #211814, inset 0 0 0 7.5px #b8924a; backface-visibility: hidden;
+  /* Also keeps the browser from skipping parts of a leaf it wrongly thinks are out of view. */
+  will-change: transform;
+}
+.is-folded .leaf::after { content: ''; position: absolute; inset: 20px 16px; border: 2px solid #b8924a; pointer-events: none; }
+.shade { position: absolute; inset: 0; background: #160e0a; opacity: 0; pointer-events: none; }
+.is-folded .leaf-text .leaf-in { container-type: size; }
+.is-folded .sheet { --t: clamp(12.5px, min(2.72cqw, 2.27cqh), 19px); height: 100%; padding: 2.1em 2.2em 1.3em; justify-content: space-between; }
+
+.work-index { position: absolute; left: var(--edge); right: var(--edge); bottom: 5px; z-index: 3; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s; }
+.work-index.is-on { opacity: 1; visibility: visible; transition: opacity 0.5s; }
+.work-index ol { display: flex; flex-direction: row-reverse; justify-content: space-between; }
+.work-index button { min-height: 44px; font-weight: 500; font-size: 15px; color: #cdbb9b; transition: color 0.3s; }
+.work-index button:hover { color: var(--cream); }
+.work-index button[aria-current] { color: var(--cream); text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* ---------- Hanging scrolls: phones, short windows, reduced motion ---------- */
+.is-hung .work-title { padding: 96px var(--edge) 56px; }
+.is-hung .work-title h2 { margin-top: 24px; font-size: clamp(36px, 7vw, 84px); max-width: 12em; }
+.is-hung .byobu { display: grid; gap: 84px; padding: 0 clamp(14px, 4vw, 60px) 96px; }
+.is-hung .byobu > li {
+  position: relative; max-width: 1240px; width: 100%; margin-inline: auto; padding: 26px 12px 44px;
+  background: var(--cloth) var(--seigaiha); clip-path: inset(-20px -20px var(--roll, 0%) -20px);
+}
+.is-hung .byobu > li::before, .is-hung .byobu > li::after { content: ''; position: absolute; left: -10px; right: -10px; background: #211814; }
+.is-hung .byobu > li::before { top: -5px; height: 11px; }
+.is-hung .byobu > li::after { bottom: calc(var(--roll, 0%) - 4px); height: 20px; box-shadow: inset 12px 0 0 #b8924a, inset -12px 0 0 #b8924a; }
+.is-hung .leaf-art { height: min(118vw, 78vh); }
+.is-hung .leaf-in { outline: 2px solid #b8924a; }
+.is-hung .leaf-text .leaf-in { height: auto; }
+.is-hung .sheet { --t: 16.5px; gap: 20px; padding: 28px 20px 16px; }
+.is-hung .sheet h3 { font-size: clamp(34px, 9.5vw, 52px); }
+.is-hung .figures > div:only-child { flex-direction: column-reverse; gap: 0; }
+@media (min-width: 900px) {
+  .is-hung .byobu > li { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .is-hung .leaf-art { height: auto; min-height: 640px; order: 2; }
+  .is-hung .leaf-text .leaf-in, .is-hung .sheet { height: 100%; }
+  .is-hung .sheet { justify-content: space-between; padding: 34px; }
+}
+@media (max-width: 420px) {
+  .is-hung .figures { flex-direction: column; gap: 14px; }
+}

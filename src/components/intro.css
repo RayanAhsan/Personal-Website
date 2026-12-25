@@ -1,0 +1,13 @@
+.w { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; vertical-align: top; padding: 0.06em 0.02em 0.16em; margin: -0.06em -0.02em -0.16em; }
+.w > span { display: inline-block; will-change: transform; }
+
+.intro { position: relative; color: var(--cream); padding: 74vh var(--edge) 46vh; }
+.intro .tag { margin-bottom: 34px; }
+.intro h2 { max-width: 15.5em; font-size: clamp(34px, 5.1vw, 84px); line-height: 1.08; }
+.intro-body { margin: clamp(60px, 13vh, 130px) 0 0 auto; width: min(100%, 640px); font-size: clamp(18px, 1.35vw, 21px); line-height: 1.7; }
+.intro-body p:first-child { font-family: var(--display); font-size: clamp(24px, 2.1vw, 32px); line-height: 1.25; margin-bottom: 20px; }
+.is-calm .intro { padding-top: 28vh; padding-bottom: 24vh; }
+.is-flat .intro { padding-top: 28vh; padding-bottom: 24vh; }
+@media (max-width: 720px) {
+  .intro { padding-top: 66vh; padding-bottom: 40vh; }
+}

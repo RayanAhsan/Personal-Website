@@ -46,7 +46,7 @@ void main(){
   vec3 c = mix(cLow, cMid, smoothstep(uHorizon, uHorizon + .62, y));
   c = mix(c, cHigh, smoothstep(.35, .95, y) * .8);
   // The dark band wiped along the top edge of a print.
-  c = mix(c, cTop, smoothstep(.72, 1.02, y) * .9);
+  c = mix(c, cTop, smoothstep(.68, .98, y) * .92);
   vec3 bare = cMist * (.965 + .07 * pap.r);
   float sweep = px.x * .5 + (1. - px.y) * .4 + (fbm(px * 4.) - .5) * .7;
   c = mix(bare, c * (.95 + .1 * pap.g) * (.955 + .09 * smoothstep(.3, .65, pap.b)), smoothstep(sweep, sweep + .3, uPrint * 2.));
@@ -79,7 +79,7 @@ export interface SeaPalette {
 
 export const MORNING: SeaPalette = {
   sky: {
-    top: ink.terracotta.clone().lerp(ink.brick, 0.4), high: inkOf('#CE9A74'), mid: inkOf('#DDC29A'), low: ink.washi,
+    top: inkOf('#8A3A26'), high: inkOf('#CE9A74'), mid: inkOf('#DDC29A'), low: ink.washi,
     sun: ink.terracotta, sunEdge: ink.coral, mist: inkOf('#EADFC5'),
   },
   water: { key: inkOf('#16292D'), deep: inkOf('#1C5058'), mid: inkOf('#7FA898'), paper: inkOf('#EFE5CC') },
@@ -247,7 +247,7 @@ export class Sea implements StageScene {
       this.put('rayan', left + w / 2, 0.8 - h / 2, w, h, -0.5)
       const w2 = h * ahsan.ratio
       this.put('ahsan', left + w2 / 2, 0.8 - h * 1.47, w2, h, -0.25)
-      const gw = 2.5
+      const gw = Math.min(2.5, a * 1.41)
       const gh = gw * (GREAT_WAVE.h / GREAT_WAVE.w)
       this.put('wave', a - gw * 0.415, -0.1, gw, gh, -0.1)
       u.uSun.value.set(a - 1.62, 0.02)
@@ -265,9 +265,9 @@ export class Sea implements StageScene {
   private arrangeDusk(v: Viewport, strip: (name: string, y: number, scale: number, h: number, z: number) => void) {
     const a = v.aspect
     const u = this.sky.material.uniforms
-    const sunX = v.tall ? 0 : a * 0.42
+    const sunX = v.tall ? 0 : a * 0.64
     u.uSun.value.set(sunX, v.tall ? -0.36 : -0.3)
-    u.uSunR.value = v.tall ? 0.3 : 0.46
+    u.uSunR.value = v.tall ? 0.3 : 0.42
     u.uHorizon.value = -0.5
     this.put('mountains', v.tall ? 0.2 : -a * 0.35, -0.3, v.tall ? 2.2 : 3.1, v.tall ? 0.7 : 0.98, -3)
     this.put('village', -a + (v.tall ? 0.28 : 0.6), v.tall ? -0.47 : -0.45, v.tall ? 0.85 : 1.25, v.tall ? 0.295 : 0.433, -2)
@@ -304,7 +304,7 @@ export class Sea implements StageScene {
     at('village', 0, -tide * 0.1)
     at('rayan', 0, -tide * 0.34)
     at('ahsan', 0, -tide * 0.42 + Math.sin(time * 0.7) * 0.004)
-    at('wave', -tide * 0.16 + Math.sin(time * 0.45) * 0.014, tide * 0.3 + Math.sin(time * 0.6) * 0.016, Math.sin(time * 0.4) * 0.008 + tide * 0.06)
+    at('wave', -tide * 0.16 + Math.sin(time * 0.45) * 0.014, -tide * 0.06 + Math.sin(time * 0.6) * 0.016, Math.sin(time * 0.4) * 0.008 + tide * 0.06)
     L.wave.material.uniforms.uWarp.value.set(0.0036, 1)
     at('far', 0, tide * 0.5 + Math.sin(time * 0.8) * 0.007)
     at('mid', 0, tide * 0.95 + Math.sin(time * 0.72 + 1.4) * 0.016)
@@ -339,7 +339,7 @@ export class Sea implements StageScene {
     this.camera.position.set(pointer.x * 0.07, pointer.y * 0.04, D)
     this.camera.lookAt(pointer.x * 0.02, 0, 0)
     const sun = this.sky.material.uniforms.uSun.value as Vector2
-    sun.y = (tall ? -0.3 : -0.2) - p * 0.16
+    sun.y = (tall ? -0.3 : -0.24) - p * 0.14
     const swell = (1 - p) * 0.12
     this.at('mountains', 0, 0)
     this.at('village', 0, 0)
