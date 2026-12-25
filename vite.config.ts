@@ -1,26 +1,17 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react-swc'
+import { fileURLToPath, URL } from 'node:url'
 
-// ESM-friendly __dirname resolution
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  base: mode === "production" ? "/Personal-Website/" : "/",
-  server: {
-    host: "::",
-    port: 8080,
-  },
+// GitHub Pages serves this repository from /Personal-Website/.
+// BASE_PATH lets the same build be hosted somewhere else (previews, a custom domain).
+export default defineConfig(({ command }) => ({
+  base: process.env.BASE_PATH ?? (command === 'build' ? '/Personal-Website/' : '/'),
   plugins: [react()],
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  build: {
+    target: 'es2022',
+    rollupOptions: {
+      output: { manualChunks: { three: ['three'], gsap: ['gsap', 'lenis'] } },
     },
   },
-  build: {
-    outDir: "dist",
-  },
-}));
+}))
